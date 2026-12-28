@@ -21,96 +21,102 @@ import sys
 # grudge, is the everyday detail concrete, does the laugh arrive in
 # the final words, and is the angle fresh rather than stock?
 CANDIDATES = [
-    # Snooze-button abuse: the first idea everyone writes. Stock.
-    ("I quit because you hit snooze nine times and still tell people "
-     "I'm the one who can't get you up on time.", 6, 8, 6, 3),
-    # The cat on the nightstand: concrete, but the clock is a victim,
-    # not a striker with a grievance.
-    ("The cat sat on me at 5:58 and I decided her schedule made more "
-     "sense than yours.", 6, 8, 7, 4),
-    # Aspirational self vs morning self: a real second turn, but the
-    # punch lands on a flat clock time.
-    ("I refused to ring for the 5 a.m. runner you invent every night "
-     "when the man who answers me always negotiates till 7:40.",
-     8, 8, 6, 7),
-    # The across-the-room trick, crawled past: the most visual line,
-    # but the laugh arrives at 'parade' and the tail trails off.
-    ("You moved me across the room so you'd have to get up, then "
-     "crawled past me back to bed, and I refuse to watch that parade "
-     "again.", 8, 9, 6, 7),
-    # A union vote with the curtains and coffee maker: fresh voice,
-    # rule of three, couch punch -- but three characters dilute the
-    # clock's own excuse.
-    ("The curtains, the coffee maker, and I voted: none of us is "
-     "enabling a 5:30 alarm for a man who starts work at nine from "
-     "his couch.", 9, 8, 8, 7),
-    # Sick-day demands: specific and petty, but it reads as a demand
-    # list rather than an excuse for this morning.
-    ("My demands were simple: stop setting me for 5 a.m. on days you "
-     "call in sick from the toilet at 5:04.", 8, 9, 7, 7),
-    # Jealous of the phone's five alarms: recognisable, low stakes.
-    ("You set five phone alarms to ignore before me, so this morning "
-     "I saved you the trouble and ignored myself.", 7, 8, 7, 6),
-    # Slapped off the nightstand for years: a grievance with history,
-    # but 'your own pace' is a soft landing.
-    ("After four years of being slapped off the nightstand before my "
-     "second beep, I decided today you could discover consequences "
-     "at your own pace.", 8, 9, 6, 6),
-    # The 2:47 a.m. scroll: the clock as witness, blame returned --
-    # but 'introduce themselves' needs a second thought to land.
-    ("I watched you scroll until 2:47 a.m. knowing I'd take the "
-     "blame at six, so this morning I let your choices introduce "
-     "themselves.", 8, 9, 6, 7),
-    # Set earlier to trick yourself: a lie the owner stopped falling
-    # for. Fresh, but the detail is a habit, not an object or quote.
-    ("You set me for 6:00 to trick yourself into 6:30, and I refuse "
-     "to keep lying to a man who stopped falling for it months ago.",
-     8, 7, 7, 8),
-    # Weekend revenge: fair, concrete, workday punch -- a revenge
-    # plot more than a strike grievance.
-    ("You forgot to turn me off last Saturday and cursed me at "
-     "6 a.m., so today I returned the favour on a workday.",
-     7, 8, 8, 6),
-    # The five-more-minutes debt: an exact everyday quote, years of
-    # history in one date, and the whole debt collected in the final
-    # two words. The reader does the maths and the laugh grows.
-    ("You've said 'five more minutes' to me every morning since "
-     "2019, so today I took all of them at once.", 9, 9, 10, 9),
-]
-
-# Polish round: wordings of the winning premise. The first pass
-# exposed two flaws in the early drafts: 'I gave you all of them'
-# sounds generous rather than aggrieved, and none of them actually
-# said the clock stayed silent, so the strike excuse (the judge's
-# first criterion) was only implied. The fix opens with the act of
-# refusal, keeps the debt metaphor consistent (taken from me ->
-# collected), and drops the word 'snooze' -- the quoted 'five more
-# minutes' is already the concrete detail, and naming the snooze
-# button drags the line toward the stock territory every other
-# entry occupies. The final words carry the whole repayment at once.
-POLISH = [
-    ("You've said 'five more minutes' to me every morning since "
-     "2019, so today I took all of them at once.", 8, 9, 10, 9),
-    ("You've borrowed 'five more minutes' from me every morning "
-     "since 2019, and today I collected the whole debt at once.",
-     9, 9, 9, 9),
-    ("You've hit snooze for 'five more minutes' every day since "
-     "2019, so this morning I gave you all of them at once.",
-     7, 10, 10, 7),
-    ("Since 2019 you've owed me five more minutes every morning, "
-     "and this morning the bill came due.", 8, 8, 8, 8),
-    ("I am on strike because 'five more minutes' since 2019 adds "
-     "up, and today you are sleeping through the total.",
-     7, 9, 8, 8),
-    # Explicit refusal up front, one grievance, one quoted detail,
-    # one date of history, and the debt collected in the last
-    # four words. Nothing after the punch.
+    # Round 1's line, kept in the field as the bar to beat. Flaws
+    # first: the five-more-minutes debt is a crowded angle (snooze
+    # entries fill the board), the owner could be anyone -- no
+    # personal punch -- and the clock's voice is arithmetic, not a
+    # grudge. The quote and the date are its real strengths.
     ("I stayed silent because you've taken 'five more minutes' "
      "from me every morning since 2019, and today I collected "
-     "them all at once.", 10, 9, 10, 9),
-    ("I didn't ring because you've taken 'five more minutes' from "
-     "me every morning since 2019, and today I collected them all "
-     "at once.", 9, 9, 10, 9),
+     "them all at once.", 7, 9, 8, 5),
+    # Union vote with the curtains: the other crowded angle on the
+    # board, and three characters dilute the clock's own excuse.
+    ("The curtains, the coffee maker, and I voted: none of us is "
+     "enabling a 5:30 alarm for a man who starts work at nine from "
+     "his couch.", 8, 8, 8, 4),
+    # The owner rehearses quitting in the shower, so the clock
+    # resigns first. Fresh and the landing is clean, but the
+    # grievance is borrowed: the clock copies the owner's fantasy
+    # instead of holding a grudge of its own, and the silence
+    # itself is only implied by 'resigned'.
+    ("You rehearse quitting in the shower every morning, so today "
+     "I resigned first.", 8, 9, 9, 9),
+    # Same premise, softer landing: 'beat you to it' is personal
+    # but says less than 'resigned first' and leaves the strike
+    # vaguer still.
+    ("You practice quitting your job in the shower every morning, "
+     "so today I beat you to it.", 8, 9, 7, 9),
+    # The clock as the owner's alibi, first draft. The grievance
+    # is real -- blamed to the boss for the owner's own lateness --
+    # but Monday is an arbitrary constraint, and 'one honest
+    # excuse' explains the mechanism instead of enacting it.
+    ("Every Monday you tell your boss I never went off, so today "
+     "I finally gave you one honest excuse.", 9, 8, 8, 9),
+    # Alibi again, mechanism spelled out: 'made it true' is a
+    # neat twist, but the clock narrates its own joke, and the
+    # refusal itself never quite happens on the page.
+    ("You keep telling your boss I never went off, so today I "
+     "made it true.", 9, 8, 9, 9),
+    # Villain framing: strong voice, but 'a true one' is a soft,
+    # abstract landing and the sentence carries two metaphors
+    # (villain, story) where one concrete act would do.
+    ("I'm done being the villain in the story you tell your "
+     "boss, so today I gave you a true one.", 8, 8, 6, 8),
+    # Covering for the owner: personal final word, but no concrete
+    # detail survives -- no boss, no routine, nothing to picture.
+    ("I just stopped covering for you.", 8, 4, 8, 8),
+    # Snoozing everything else in life: a real second turn, but
+    # the list crams three clauses into the setup and 'the list'
+    # is a weak final word.
+    ("You hit snooze on the gym, the diet, and the novel, so "
+     "today I joined the list.", 7, 8, 6, 7),
+    # The alibi premise with the act enacted, not explained: a
+    # habitual lie to a named person (the boss), a grudge with
+    # history in 'keep telling', and the whole strike delivered
+    # as one deadpan final word. The owner is caught, personally,
+    # in the last syllable -- and nothing follows the punch.
+    ("You keep telling your boss I never went off, so this "
+     "morning I finally didn't.", 9, 8, 10, 9),
+]
+
+# Polish round: wordings of the winning alibi premise, judged
+# flaws-first against each other and against round 1's line.
+# 'Honest excuse' and 'made it true' both explain the joke's
+# mechanism; the winner enacts it instead -- the clock simply,
+# finally, does the thing it was always accused of. 'Keep
+# telling' carries the history of the grudge without a date or
+# a day of the week to defend, 'your boss' is the one concrete
+# everyday detail, and the sentence ends on the punch itself.
+POLISH = [
+    # Round 1's line as the control: concrete quote and date, but
+    # a crowded snooze angle, no personal accusation, and a
+    # landing ('at once') that closes the arithmetic rather than
+    # catching the owner out.
+    ("I stayed silent because you've taken 'five more minutes' "
+     "from me every morning since 2019, and today I collected "
+     "them all at once.", 7, 9, 8, 5),
+    # Monday draft: the day adds routine but also an arbitrary
+    # constraint, and 'one honest excuse' narrates the twist.
+    ("Every Monday you tell your boss I never went off, so today "
+     "I finally gave you one honest excuse.", 9, 8, 8, 9),
+    # Mechanism spelled out: neat, but the clock explains itself
+    # and the refusal stays abstract.
+    ("You keep telling your boss I never went off, so today I "
+     "made it true.", 9, 8, 9, 9),
+    # Years of history up front: the grudge is explicit, but the
+    # front-loaded setup reads writerly and delays the scene.
+    ("For years you've told your boss I never went off, so this "
+     "morning I finally didn't.", 8, 8, 10, 9),
+    # 'Today' instead of 'this morning': one word shorter, but an
+    # alarm clock strikes in the morning, and the plainer word
+    # loses a little of the scene.
+    ("You keep telling your boss I never went off, so today I "
+     "finally didn't.", 9, 7, 10, 9),
+    # The winner: habitual lie, named victim of the lie, grudge
+    # in 'keep' and 'finally', and the strike itself as the
+    # final word. Short enough that nothing dilutes it.
+    ("You keep telling your boss I never went off, so this "
+     "morning I finally didn't.", 9, 8, 10, 9),
 ]
 
 # Judge order: voice/grievance and the landing decide first, detail
