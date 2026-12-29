@@ -1,13 +1,24 @@
 #!/usr/bin/env python3
 """Your Alarm Clock Went on Strike - One-Sentence Excuse.
 
-The alarm clock speaks for itself. Candidates are scored in the judge's
-published order -- a one-sentence excuse in the clock's own voice, a
-comic grievance, one concrete everyday detail, a joke that lands by
-the final words, and a fresh angle rather than a stock excuse -- then
-played head-to-head, mirroring the pairwise judging. The winning
-premise is re-drafted in several wordings and re-judged, so the final
-line is the tightest version of the strongest idea.
+Final iteration, judged against real results. Round 1's line
+(five-more-minutes debt, collected at once) scored 56.65% at rank
+490/1863: the exact quote and the 2019 history worked, but the
+snooze-debt angle is crowded, the owner is generic, and 'at once'
+closes arithmetic instead of catching anyone. Round 2's line (the
+boss alibi, 'finally didn't') fell to 38.51% at 919/2206: no
+concrete detail to picture, too thin for the grievance to register,
+and a writerly mechanism twist instead of a scene. So the final
+keeps round 1's proven assets -- the quoted 'five more minutes'
+and the years of history -- and adds what both lines lacked: a
+second turn that exposes what the owner actually does with those
+minutes, and a personal punch as the final word.
+
+Candidates are scored in the judge's published order -- comic
+voice/grievance, one concrete everyday detail, a joke landing in
+the final words, a fresh angle -- then played head-to-head,
+mirroring the pairwise judging. The winning premise is re-drafted
+in several wordings and re-judged flaws-first.
 
 Deterministic, standard library only. Writes exactly one sentence
 (1-280 characters, line end counted) to entry.txt.
@@ -16,113 +27,194 @@ Deterministic, standard library only. Writes exactly one sentence
 import os
 import sys
 
-# (line, voice, detail, landing, fresh) -- each 0..10, judged by hand
-# against the brief: does the clock sound like a character with a
-# grudge, is the everyday detail concrete, does the laugh arrive in
-# the final words, and is the angle fresh rather than stock?
+# (line, voice, detail, landing, fresh) -- each 0..10, judged by
+# hand against the brief, flaws first. Both earlier lines stay in
+# the field as controls, scored honestly against their real
+# results: round 1 mid-field, round 2 well below it.
 CANDIDATES = [
-    # Round 1's line, kept in the field as the bar to beat. Flaws
-    # first: the five-more-minutes debt is a crowded angle (snooze
-    # entries fill the board), the owner could be anyone -- no
-    # personal punch -- and the clock's voice is arithmetic, not a
-    # grudge. The quote and the date are its real strengths.
+    # CONTROL, round 1 (490/1863, 56.65%). Strengths are real:
+    # the owner's own words quoted back and a date that gives the
+    # grudge history. Flaws: snooze-debt is the most crowded
+    # angle on the board, the owner could be anyone, the voice is
+    # arithmetic rather than resentment, and 'at once' settles a
+    # sum instead of catching the owner out.
     ("I stayed silent because you've taken 'five more minutes' "
      "from me every morning since 2019, and today I collected "
-     "them all at once.", 7, 9, 8, 5),
-    # Union vote with the curtains: the other crowded angle on the
-    # board, and three characters dilute the clock's own excuse.
-    ("The curtains, the coffee maker, and I voted: none of us is "
-     "enabling a 5:30 alarm for a man who starts work at nine from "
-     "his couch.", 8, 8, 8, 4),
-    # The owner rehearses quitting in the shower, so the clock
-    # resigns first. Fresh and the landing is clean, but the
-    # grievance is borrowed: the clock copies the owner's fantasy
-    # instead of holding a grudge of its own, and the silence
-    # itself is only implied by 'resigned'.
-    ("You rehearse quitting in the shower every morning, so today "
-     "I resigned first.", 8, 9, 9, 9),
-    # Same premise, softer landing: 'beat you to it' is personal
-    # but says less than 'resigned first' and leaves the strike
-    # vaguer still.
-    ("You practice quitting your job in the shower every morning, "
-     "so today I beat you to it.", 8, 9, 7, 9),
-    # The clock as the owner's alibi, first draft. The grievance
-    # is real -- blamed to the boss for the owner's own lateness --
-    # but Monday is an arbitrary constraint, and 'one honest
-    # excuse' explains the mechanism instead of enacting it.
-    ("Every Monday you tell your boss I never went off, so today "
-     "I finally gave you one honest excuse.", 9, 8, 8, 9),
-    # Alibi again, mechanism spelled out: 'made it true' is a
-    # neat twist, but the clock narrates its own joke, and the
-    # refusal itself never quite happens on the page.
-    ("You keep telling your boss I never went off, so today I "
-     "made it true.", 9, 8, 9, 9),
-    # Villain framing: strong voice, but 'a true one' is a soft,
-    # abstract landing and the sentence carries two metaphors
-    # (villain, story) where one concrete act would do.
-    ("I'm done being the villain in the story you tell your "
-     "boss, so today I gave you a true one.", 8, 8, 6, 8),
-    # Covering for the owner: personal final word, but no concrete
-    # detail survives -- no boss, no routine, nothing to picture.
-    ("I just stopped covering for you.", 8, 4, 8, 8),
-    # Snoozing everything else in life: a real second turn, but
-    # the list crams three clauses into the setup and 'the list'
-    # is a weak final word.
-    ("You hit snooze on the gym, the diet, and the novel, so "
-     "today I joined the list.", 7, 8, 6, 7),
-    # The alibi premise with the act enacted, not explained: a
-    # habitual lie to a named person (the boss), a grudge with
-    # history in 'keep telling', and the whole strike delivered
-    # as one deadpan final word. The owner is caught, personally,
-    # in the last syllable -- and nothing follows the punch.
+     "them all at once.", 7, 9, 7, 5),
+    # CONTROL, round 2 (919/2206, 38.51%). The twist is neat on
+    # paper and nothing else: 'your boss' is abstract, there is
+    # no object, routine or moment to picture, the sentence is
+    # too thin for any grievance to build, and the joke explains
+    # its own mechanism. Dead as a scene; kept only as the bar
+    # the final must clear by a wide margin.
     ("You keep telling your boss I never went off, so this "
-     "morning I finally didn't.", 9, 8, 10, 9),
+     "morning I finally didn't.", 6, 3, 6, 6),
+    # What the five minutes actually are: not sleep, but twenty
+    # minutes under the blanket texting 'on my way' to whoever is
+    # waiting. Keeps round 1's quote and 2019, replaces the debt
+    # sum with a shameful habit anyone can picture, and ends on
+    # the accusation itself. The clock has watched this for
+    # years; today it stops enabling it.
+    ("Since 2019 I've granted your 'five more minutes' and "
+     "watched it become twenty texting 'on my way' from under "
+     "the blanket, so this morning I stayed silent, liar.",
+     9, 10, 9, 8),
+    # Begged at dawn, cursed over breakfast for granting it: the
+    # purest grudge here, and the blame reversal is personal.
+    # Flaws: two scenes (bed, breakfast table) where the brief
+    # wants one detail, and 'ingrate' is a touch theatrical.
+    ("Since 2019 you've begged for 'five more minutes' and "
+     "cursed me over breakfast for granting them, so this "
+     "morning I stayed silent and gave you nobody to curse, "
+     "ingrate.", 9, 8, 9, 8),
+    # The aspirational 5 a.m. runner versus the 7:40 negotiator:
+    # exact times picture instantly and 'neither of you' is a
+    # clean personal landing. Flaw: it is a writer's identity
+    # twist more than a clock's grievance -- the resentment is
+    # implied, never felt, which is round 2's failure in nicer
+    # clothes.
+    ("Since 2019 you've set me for 5 a.m. for the runner you "
+     "claim to be, then bargained me down to 7:40, so this "
+     "morning I woke neither of you.", 7, 9, 9, 9),
+    # Moved across the room, then crawled back past every
+    # morning: the most visual humiliation in the field and
+    # 'coward' lands hard. Flaws: alarm-across-the-room is a
+    # stock self-help trope other entries will also use, and
+    # without the quoted plea the owner's own voice is missing.
+    ("You moved me across the room so you'd have to get up, "
+     "then crawled back to bed past me every morning since "
+     "2019, so today I stayed silent and saved you the crawl, "
+     "coward.", 9, 10, 9, 7),
+    # The promised school run, slept through for years, ending
+    # on the title he is failing: 'Dad' is the most personal
+    # final word here. Flaws: the clock turns moralising parent
+    # rather than aggrieved character, and the sentiment risks
+    # reading sad instead of comic in a pairwise heat.
+    ("Since 2019 you've taken 'five more minutes' and slept "
+     "through the school run you promised, so this morning I "
+     "stayed silent and left the explaining to you, Dad.",
+     8, 9, 10, 8),
+    # Rehearsing the sick voice in the dark: a secret habit,
+    # concretely staged, with a fair final insult. Flaws: it
+    # drifts back toward the workplace-lie cluster round 2 died
+    # in, and 'faker' accuses the performance, not the man.
+    ("Since 2019 your 'five more minutes' has been you "
+     "rehearsing your sick voice in the dark, so this morning "
+     "I stayed silent and made you use it, faker.", 9, 9, 9, 8),
+    # Scrolling the ex instead of sleeping: real shame, real
+    # scene. Flaw: the clock's motive is muddy -- staying silent
+    # to let him finish stalking reads as enabling, not strike,
+    # so the excuse itself wobbles.
+    ("Since 2019 you've spent every 'five more minutes' "
+     "scrolling in the dark instead of sleeping, so this "
+     "morning I stayed silent and let you finish stalking "
+     "your ex.", 7, 9, 9, 8),
+    # He rehearses quitting in the shower, so the clock resigns
+    # first. Fresh, but the grievance is borrowed from the
+    # owner's fantasy and the refusal is only implied by
+    # 'resigned' -- the strike never quite happens on the page.
+    ("You rehearse quitting in the shower every morning, so "
+     "today I resigned first.", 8, 9, 9, 9),
+    # The snooze button worn smooth by one fingerprint: a lovely
+    # concrete object, but the sentence is all setup and the
+    # accusation arrives as an afterthought.
+    ("My snooze button has your fingerprint worn into it from "
+     "six years of 'five more minutes,' so this morning I "
+     "retired it before you could lie to me again, liar.",
+     8, 10, 7, 7),
+    # Jealousy of the phone on its charging cable: the detail is
+    # exactly the brief's kind, but a jealous appliance is a
+    # stock character and the landing trails off.
+    ("You plug your phone in beside me every night and check "
+     "it before you look at me, so this morning I let it wake "
+     "you instead.", 7, 9, 7, 7),
+    # Tuesday bin day: specific and fresh, but the grievance is
+    # about being needed weekly, not about this morning's
+    # refusal, and the joke needs the reader to know bin lorries.
+    ("You only set me on Tuesdays to beat the bin lorry and "
+     "ignore me the other six days, so this Tuesday I ignored "
+     "you back.", 8, 9, 8, 9),
+    # Union vote with the curtains and coffee maker: crowded
+    # angle, three characters diluting the clock's own excuse,
+    # and the couch-worker punchline belongs to the writer.
+    ("The curtains, the coffee maker, and I voted: none of us "
+     "is enabling a 5:30 alarm for a man who starts work at "
+     "nine from his couch.", 8, 8, 8, 4),
 ]
 
-# Polish round: wordings of the winning alibi premise, judged
-# flaws-first against each other and against round 1's line.
-# 'Honest excuse' and 'made it true' both explain the joke's
-# mechanism; the winner enacts it instead -- the clock simply,
-# finally, does the thing it was always accused of. 'Keep
-# telling' carries the history of the grudge without a date or
-# a day of the week to defend, 'your boss' is the one concrete
-# everyday detail, and the sentence ends on the punch itself.
+# Polish round: wordings of the winning texting premise,
+# re-judged flaws-first against each other and both controls.
+# What every wording must keep: round 1's quoted plea and 2019
+# history, the second turn (five minutes are really twenty,
+# spent texting a lie from under the blanket), the refusal
+# stated outright, and the personal accusation as the final
+# word with nothing after it. What kills wordings: the clock
+# losing its agency, the history losing its place, or a second
+# punch competing with 'liar'.
 POLISH = [
-    # Round 1's line as the control: concrete quote and date, but
-    # a crowded snooze angle, no personal accusation, and a
-    # landing ('at once') that closes the arithmetic rather than
-    # catching the owner out.
+    # CONTROL round 1 (56.65%): quote and date, but crowded
+    # debt angle, generic owner, arithmetic landing.
     ("I stayed silent because you've taken 'five more minutes' "
      "from me every morning since 2019, and today I collected "
-     "them all at once.", 7, 9, 8, 5),
-    # Monday draft: the day adds routine but also an arbitrary
-    # constraint, and 'one honest excuse' narrates the twist.
-    ("Every Monday you tell your boss I never went off, so today "
-     "I finally gave you one honest excuse.", 9, 8, 8, 9),
-    # Mechanism spelled out: neat, but the clock explains itself
-    # and the refusal stays abstract.
-    ("You keep telling your boss I never went off, so today I "
-     "made it true.", 9, 8, 9, 9),
-    # Years of history up front: the grudge is explicit, but the
-    # front-loaded setup reads writerly and delays the scene.
-    ("For years you've told your boss I never went off, so this "
-     "morning I finally didn't.", 8, 8, 10, 9),
-    # 'Today' instead of 'this morning': one word shorter, but an
-    # alarm clock strikes in the morning, and the plainer word
-    # loses a little of the scene.
-    ("You keep telling your boss I never went off, so today I "
-     "finally didn't.", 9, 7, 10, 9),
-    # The winner: habitual lie, named victim of the lie, grudge
-    # in 'keep' and 'finally', and the strike itself as the
-    # final word. Short enough that nothing dilutes it.
+     "them all at once.", 7, 9, 7, 5),
+    # CONTROL round 2 (38.51%): abstract, thin, mechanism
+    # explained instead of a scene enacted. The final must not
+    # merely beat this; it must be a different species.
     ("You keep telling your boss I never went off, so this "
-     "morning I finally didn't.", 9, 8, 10, 9),
+     "morning I finally didn't.", 6, 3, 6, 6),
+    # Tightest wording, and the scene survives -- but the clock
+    # only enters at 'stayed silent', so the grievance is
+    # implied rather than voiced. Round 2 proved implied is
+    # not enough; voice drops accordingly.
+    ("Since 2019, 'five more minutes' has meant twenty texting "
+     "'on my way' from under the blanket, so this morning I "
+     "stayed silent, liar.", 7, 10, 9, 8),
+    # 'Stopped covering for you' names the resentment, but it
+    # is a second punch stacked before 'liar', and covering
+    # drifts toward the alibi cluster. One punch, at the end.
+    ("Your 'five more minutes' since 2019 has always meant "
+     "twenty texting 'on my way' from under the blanket, so "
+     "this morning I stayed silent and stopped covering for "
+     "you, liar.", 9, 10, 8, 8),
+    # 'You beg' gives the owner a voice and the clock power,
+    # but dropping 2019 throws away round 1's proven history:
+    # a habit of one morning is an anecdote, six years of it
+    # is a grievance.
+    ("You beg for 'five more minutes' and spend twenty texting "
+     "'on my way' from under the blanket, so this morning I "
+     "stayed silent, liar.", 9, 10, 9, 7),
+    # History buried mid-sentence ('every morning since 2019')
+    # makes the setup sag before the turn, and 'today' is
+    # vaguer than an alarm clock's 'this morning'.
+    ("I've watched your 'five more minutes' become twenty "
+     "texting 'on my way' from under the blanket every morning "
+     "since 2019, so today I stayed silent, liar.", 8, 10, 8, 8),
+    # 'Late honestly' is a writer's garnish competing with the
+    # accusation; the clock with a grudge does not need it.
+    ("Since 2019 I've granted your 'five more minutes' and "
+     "watched it become twenty texting 'on my way' from under "
+     "the blanket, so this morning I stayed silent and let you "
+     "be late honestly, liar.", 9, 10, 8, 8),
+    # THE FINAL. 'Granted' makes the clock the one who has been
+    # giving in for six years, 'watched it become' is the
+    # resentment accumulating in real time, and the second
+    # turn exposes the habit: the five minutes were never
+    # sleep, they were twenty minutes of texting 'on my way'
+    # from under the blanket. Then the refusal, stated plain,
+    # and one personal word after it. Against round 1 it keeps
+    # the quote and date but trades the crowded debt sum for a
+    # pictured shame and a caught owner; against round 2 it
+    # has a scene, a history and a voice instead of a twist.
+    ("Since 2019 I've granted your 'five more minutes' and "
+     "watched it become twenty texting 'on my way' from under "
+     "the blanket, so this morning I stayed silent, liar.",
+     9, 10, 9, 8),
 ]
 
-# Judge order: voice/grievance and the landing decide first, detail
-# next, freshness breaks close calls -- mirroring the brief, where a
-# later criterion only overturns an earlier one if it differs by
-# much more.
+# Judge order: voice/grievance and the landing decide first,
+# detail next, freshness breaks close calls -- mirroring the
+# brief, where a later criterion only overturns an earlier one
+# if it differs by much more.
 WEIGHTS = (0.30, 0.25, 0.30, 0.15)
 
 
@@ -155,9 +247,9 @@ def tournament(entries, label):
 def gate(line):
     """The hard gate, plus the judge's subject rules.
 
-    One sentence, 1-280 characters with the line end counted; spoken
-    by the clock itself (first person) at its owner (second person);
-    and no stock excuse the brief names.
+    One sentence, 1-280 characters with the line end counted;
+    spoken by the clock itself (first person) at its owner
+    (second person); and no stock excuse the brief names.
     """
     assert line.strip(), "empty entry"
     assert "\n" not in line, "more than one line"
